@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body{font-family:system-ui;background:#5b3cc4;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;margin:0}
+    .card{background:rgba(255,255,255,.12);backdrop-filter: blur(6px);padding:32px 28px;border-radius:16px;width:360px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #9b86ff;background:rgba(255,255,255,.2);color:#fff;margin:8px 0}
+    button{width:100%;padding:12px;border:0;border-radius:20px;background:#fff;color:#333;font-weight:600;cursor:pointer;margin-top:8px}
+    a{color:#fff}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2 style="text-align:center;margin-top:0">Login</h2>
+    <form th:action="@{/login}" method="post">
+      <input type="text" name="username" placeholder="Usuario" required>
+      <input type="password" name="password" placeholder="Contraseña" required>
+      <button type="submit">Ingresar</button>
+    </form>
+    <p th:if="${param.error}" style="color:#ffdede">Credenciales inválidas.</p>
+    <p th:if="${param.logout}" style="color:#d9ffd9">Sesión cerrada.</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Libro</title>
+    <style>
+        body{font-family:system-ui;margin:32px}
+        input{display:block;margin:6px 0 14px 0;padding:8px;width:320px}
+        a,button{padding:6px 10px;border-radius:8px;border:1px solid #888;background:#f7f7f7;cursor:pointer;text-decoration:none;color:#222}
+    </style>
+</head>
+<body>
+<h2 th:text="${book.id} == null ? 'Nuevo libro' : 'Editar libro'"></h2>
+<form th:action="${book.id} == null ? @{/books} : @{|/books/${book.id}|}" method="post" th:object="${book}">
+    <input type="text" th:field="*{title}" placeholder="Título" required>
+    <input type="text" th:field="*{author}" placeholder="Autor" required>
+    <input type="number" th:field="*{publishedYear}" placeholder="Año">
+    <button type="submit">Guardar</button>
+    <a th:href="@{/books}">Volver</a>
+</form>
+</body>
+</html>
